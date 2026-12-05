@@ -147,6 +147,29 @@ public class ShadowRootComponent extends ShadowRoot implements DetectsLoadComple
     }
     
     /**
+     * Determine if the element returned by {@link #findElement(By) findElement} is a robust element.
+     * 
+     * @return {@code true} if heading element is robust; otherwise {@code false}
+     */
+    public boolean isHeadingRobust() {
+        return findElement(Using.HEADING) instanceof RobustWebElement;
+    }
+    
+    /**
+     * Determine if all elements returned by {@link #findElements(By) findElements} are robust elements.
+     * 
+     * @return {@code true} if all paragraph elements are robust; otherwise {@code false}
+     */
+    public boolean areParagraphsRobust() {
+        List<WebElement> paraList = findElements(Using.PARA);
+        if (paraList.isEmpty()) return false;
+        for (WebElement para : paraList) {
+            if (!(para instanceof RobustWebElement)) return false;
+        }
+        return true;
+    }
+    
+    /**
      * Get the key that uniquely identifies the specified shadow root context.
      * 
      * @param element shadow root component search context

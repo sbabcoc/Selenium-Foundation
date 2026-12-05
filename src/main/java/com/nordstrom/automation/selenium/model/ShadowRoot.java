@@ -78,7 +78,10 @@ public class ShadowRoot extends PageComponent {
      */
     @Override
     public List<WebElement> findElements(final By by) {
-        return shadowRoot.findElements(by);
+        if (shadowRoot instanceof ShadowDomBridge) {
+            return shadowRoot.findElements(by);
+        }
+        return RobustElementFactory.getElements(this, by);
     }
     
     /**
@@ -86,7 +89,10 @@ public class ShadowRoot extends PageComponent {
      */
     @Override
     public WebElement findElement(final By by) {
-        return shadowRoot.findElement(by);
+        if (shadowRoot instanceof ShadowDomBridge) {
+            return shadowRoot.findElement(by);
+        }
+        return RobustElementFactory.getElement(this, by);
     }
     
     /**
