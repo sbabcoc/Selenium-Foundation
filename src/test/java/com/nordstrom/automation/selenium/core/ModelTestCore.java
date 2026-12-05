@@ -454,6 +454,23 @@ public class ModelTestCore {
         };
     }
     
+    /**
+     * This test verifies that elements found within a shadow root are robust elements, which is required for
+     * stale-reference recovery and for collecting shadow DOM components in component lists and maps.
+     */
+    public static Runnable testShadowRootRobustElements(final TestBase instance) {
+        return new Runnable() {
+            final ExamplePage page = instance.getInitialPage();
+
+            @Override
+            public void run() {
+                ShadowRootComponent shadowRoot = page.getShadowRootByLocator();
+                assertTrue("findElement() returned unwrapped element", shadowRoot.isHeadingRobust());
+                assertTrue("findElements() returned unwrapped element(s)", shadowRoot.areParagraphsRobust());
+            }
+        };
+    }
+    
     public static void testContainerResolution(final TestBase instance) {
         ExamplePage page = instance.getInitialPage();
         TabPage tabPage = page.openTab();

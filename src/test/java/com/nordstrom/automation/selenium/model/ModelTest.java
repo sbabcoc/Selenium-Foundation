@@ -222,6 +222,12 @@ public class ModelTest extends TestNgTargetRoot {
     }
     
     @Test
+    public void testShadowRootRobustElements() {
+        skipIfNoShadowDom();
+        ModelTestCore.testShadowRootRobustElements(this).run();
+    }
+    
+    @Test
     public void testContainerResolution() {
         skipIfSafariOnIOS();
         ModelTestCore.testContainerResolution(this);

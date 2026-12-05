@@ -213,6 +213,13 @@ public class JUnitModelTest extends JUnitTargetRoot {
     
     @Test
     @Ignore
+    public void testShadowRootRobustElements() {
+        skipIfNoShadowDom();
+        ModelTestCore.testShadowRootRobustElements(this).run();
+    }
+    
+    @Test
+    @Ignore
     public void testContainerResolution() {
         skipIfSafariOnIOS();
         ModelTestCore.testContainerResolution(this);
