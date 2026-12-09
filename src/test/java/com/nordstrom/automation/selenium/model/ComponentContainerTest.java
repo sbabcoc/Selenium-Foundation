@@ -9,12 +9,15 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URI;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import com.nordstrom.automation.selenium.annotations.PageUrl;
+import com.nordstrom.automation.selenium.model.ComponentContainer.ByEnum;
 
 public class ComponentContainerTest {
 
@@ -105,6 +108,55 @@ public class ComponentContainerTest {
         ComponentContainer.verifyLandingPage(page, PageUrlExample.class, pageUrl, targetUri);
     }
 
+    /** Locator constants that have no locator: one relies on the {@code ByEnum} default, one returns {@code null}. */
+    private enum NoLocator implements ByEnum {
+        DEFAULT,
+        NULL { @Override public By locator() { return null; } };
+    }
+    
+    private static final String NO_DEFINITION = "Locator (DEFAULT|NULL) has no definition";
+    
+    @Test(expectedExceptions = {IllegalStateException.class}, expectedExceptionsMessageRegExp = NO_DEFINITION,
+                    dataProvider = "noLocator")
+    public void findElementsWithoutLocator(NoLocator constant) {
+        new PageUrlExample(mockDriver()).findElements(constant);
+    }
+    
+    @Test(expectedExceptions = {IllegalStateException.class}, expectedExceptionsMessageRegExp = NO_DEFINITION,
+                    dataProvider = "noLocator")
+    public void findElementWithoutLocator(NoLocator constant) {
+        new PageUrlExample(mockDriver()).findElement(constant);
+    }
+    
+    @Test(expectedExceptions = {IllegalStateException.class}, expectedExceptionsMessageRegExp = NO_DEFINITION,
+                    dataProvider = "noLocator")
+    public void findOptionalWithoutLocator(NoLocator constant) {
+        new PageUrlExample(mockDriver()).findOptional(constant);
+    }
+    
+    @Test(expectedExceptions = {IllegalStateException.class}, expectedExceptionsMessageRegExp = NO_DEFINITION,
+                    dataProvider = "noLocator")
+    public void getDomPropertyOfElementWithoutLocator(NoLocator constant) {
+        new PageUrlExample(mockDriver()).getDomPropertyOfElement(constant, "value");
+    }
+    
+    @Test(expectedExceptions = {IllegalStateException.class}, expectedExceptionsMessageRegExp = NO_DEFINITION,
+                    dataProvider = "noLocator")
+    public void getDomAttributeOfElementWithoutLocator(NoLocator constant) {
+        new PageUrlExample(mockDriver()).getDomAttributeOfElement(constant, "value");
+    }
+    
+    @Test(expectedExceptions = {NullPointerException.class},
+                    expectedExceptionsMessageRegExp = "\\[constant\\] must be non-null")
+    public void findElementWithNullConstant() {
+        new PageUrlExample(mockDriver()).findElement((ByEnum) null);
+    }
+    
+    @DataProvider(name = "noLocator")
+    public Object[][] noLocator() {
+        return new Object[][] {{NoLocator.DEFAULT}, {NoLocator.NULL}};
+    }
+    
     /**
      * Create mocked {@link WebDriver} object.
      * 
