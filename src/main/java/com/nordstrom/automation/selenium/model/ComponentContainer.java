@@ -61,10 +61,17 @@ public abstract class ComponentContainer
         
         /**
          * Get the Selenium locator for this enumerated constant.
+         * <p>
+         * <b>NOTE</b>: The default implementation throws {@link IllegalStateException}, which marks a constant as
+         * having no locator of its own (for example, a target-specific locator that only some variants of a model
+         * define). Constants with a locator override this method. See {@link LocatorSet}.
          * 
          * @return Selenium locator ({@link By} object) for this constant
+         * @throws IllegalStateException if this constant has no locator
          */
-        By locator();
+        default By locator() {
+            throw new IllegalStateException("Locator " + this + " has no definition");
+        }
     }
 
     /** driver for this container */
@@ -360,7 +367,7 @@ public abstract class ComponentContainer
      * @return a list of all WebElements, or an empty list if nothing matches
      */
     public List<WebElement> findElements(final ByEnum constant) {
-        return findElements(constant.locator());
+        return findElements(locatorOf(constant));
     }
     
     /**
@@ -381,7 +388,7 @@ public abstract class ComponentContainer
      * @return the first matching element on the current context
      */
     public WebElement findElement(final ByEnum constant) {
-        return findElement(constant.locator());
+        return findElement(locatorOf(constant));
     }
     
     /**
@@ -404,7 +411,7 @@ public abstract class ComponentContainer
      * @return robust web element
      */
     public RobustWebElement findOptional(final ByEnum constant) {
-        return findOptional(constant.locator());
+        return findOptional(locatorOf(constant));
     }
     
     /**
@@ -420,6 +427,24 @@ public abstract class ComponentContainer
     }
     
     /**
+     * Get the locator for the specified constant, failing with a message that names the constant if it has none.
+     * 
+     * @param constant the locator constant
+     * @return the constant's locator
+     * @throws NullPointerException if {@code constant} is {@code null}
+     * @throws IllegalStateException if the constant has no locator (its {@code locator()} method throws, or returns
+     *         {@code null})
+     */
+    private static By locatorOf(final ByEnum constant) {
+        Objects.requireNonNull(constant, "[constant] must be non-null");
+        By locator = constant.locator();
+        if (locator == null) {
+            throw new IllegalStateException("Locator " + constant + " has no definition");
+        }
+        return locator;
+    }
+    
+    /**
      * Get the value of the named DOM property of the first WebElement matching the specified locator constant.
      * 
      * @param constant the locator constant
@@ -427,7 +452,7 @@ public abstract class ComponentContainer
      * @return the property's current value or {@code null} if the value is not set
      */
     public String getDomPropertyOfElement(final ByEnum constant, final String name) {
-        return getDomPropertyOfElement(constant.locator(), name);
+        return getDomPropertyOfElement(locatorOf(constant), name);
     }
     
     /**
@@ -449,7 +474,7 @@ public abstract class ComponentContainer
      * @return the attribute's value or {@code null} if the value is not set
      */
     public String getDomAttributeOfElement(final ByEnum constant, final String name) {
-        return getDomAttributeOfElement(constant.locator(), name);
+        return getDomAttributeOfElement(locatorOf(constant), name);
     }
     
     /**

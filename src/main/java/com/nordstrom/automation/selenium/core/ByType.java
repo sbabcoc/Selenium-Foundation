@@ -1,5 +1,7 @@
 package com.nordstrom.automation.selenium.core;
 
+import java.util.Objects;
+
 import org.openqa.selenium.By;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,13 +26,30 @@ public final class ByType {
     }
     
     /**
+     * Get the locator for the specified constant, failing with a message that names the constant if it has none.
+     * 
+     * @param constant locator constant
+     * @return the constant's locator
+     * @throws NullPointerException if {@code constant} is {@code null}
+     * @throws IllegalStateException if the constant has no locator
+     */
+    private static By locatorOf(final ByEnum constant) {
+        Objects.requireNonNull(constant, "[constant] must be non-null");
+        By locator = constant.locator();
+        if (locator == null) {
+            throw new IllegalStateException("Locator " + constant + " has no definition");
+        }
+        return locator;
+    }
+    
+    /**
      * Get the CSS locator string that reproduces the specified locator constant
      * 
      * @param constant locator constant
      * @return CSS locator string; 'null' if unconvertible
      */
     public static String cssLocatorFor(final ByEnum constant) {
-        return cssLocatorFor(constant.locator());
+        return cssLocatorFor(locatorOf(constant));
     }
     
     /**
@@ -71,7 +90,7 @@ public final class ByType {
      * @return XPath locator string; 'null' if unconvertible
      */
     public static String xpathLocatorFor(final ByEnum constant) {
-        return xpathLocatorFor(constant.locator());
+        return xpathLocatorFor(locatorOf(constant));
     }
     
     /**

@@ -2,6 +2,7 @@ package com.nordstrom.automation.selenium.core;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNull;
+import static org.testng.Assert.expectThrows;
 
 import org.openqa.selenium.By;
 import org.testng.annotations.Test;
@@ -54,6 +55,27 @@ public class ByTypeTest {
         assertEquals(ByType.xpathLocatorFor(Using.PARTIAL_LINK), ".//a[text()[contains(.,'nk te')]]");
         assertNull(ByType.xpathLocatorFor(Using.CSS_SELECTOR));
         assertEquals(ByType.xpathLocatorFor(Using.XPATH), ".//iframe[contains(@id,'frame-')]");
+    }
+    
+    private enum NoLocator implements ByEnum {
+        DEFAULT,
+        NULL { @Override public By locator() { return null; } };
+    }
+    
+    @Test
+    public void testLocatorConstantWithoutLocator() {
+        for (NoLocator constant : NoLocator.values()) {
+            IllegalStateException e = expectThrows(IllegalStateException.class, () -> ByType.cssLocatorFor(constant));
+            assertEquals(e.getMessage(), "Locator " + constant + " has no definition");
+            e = expectThrows(IllegalStateException.class, () -> ByType.xpathLocatorFor(constant));
+            assertEquals(e.getMessage(), "Locator " + constant + " has no definition");
+        }
+    }
+    
+    @Test(expectedExceptions = {NullPointerException.class},
+                    expectedExceptionsMessageRegExp = "\\[constant\\] must be non-null")
+    public void testNullLocatorConstant() {
+        ByType.cssLocatorFor((ByEnum) null);
     }
 
 }

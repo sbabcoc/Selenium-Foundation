@@ -182,4 +182,59 @@ The sample code in the previous section shows implementation related to these fe
 * The `@PageUrl` annotation is used for landing page verification.
 * The `verifyContent()` method is invoked by the base class `isLoadComplete()` method, which is the interface method used to check the load completion criteria.
 
+## Locator Sets
+
+The `ByEnum` pattern shown above works well when a model has a single set of locators. For models that have variations, **`LocatorSet`** lets the base class declare *all* of the locators in one enumeration, define the ones every variant shares, and leave the rest to the variants that need them.
+
+##### OrderHistoryPage.java (base class)
+```java
+protected enum Using implements ByEnum {
+    TABLE(By.id("orders")),    // common: every variant uses it
+    ROWS(null);                // target-specific: each variant defines it
+
+    private final By locator;
+
+    Using(By locator) {
+        this.locator = locator;
+    }
+
+    @Override
+    public By locator() {
+        return locator;
+    }
+}
+
+/** The locators of this model. Variants override. */
+protected LocatorSet<Using> locators() {
+    throw new UnsupportedOperationException("unresolved OrderHistoryPage");
+}
+
+/** Shorthand: "find element by using ..." */
+protected By by(Using locator) {
+    return locators().get(locator);
+}
+
+public int getOrderCount() {
+    return findElements(by(Using.ROWS)).size();
+}
+```
+
+##### OrderHistoryPageCompact.java (variant)
+```java
+private static final LocatorSet<Using> LOCATORS = LocatorSet.of(Using.class)
+        .with(Using.ROWS, By.cssSelector("div.order-row"));
+
+@Override
+protected LocatorSet<Using> locators() {
+    return LOCATORS;
+}
+```
+
+* `LocatorSet.of(Using.class)` contains the *common* locators: the constants whose `locator()` returns a selector. Any other constant (`locator()` returns `null` or throws `IllegalStateException`, as the default implementation does, or the enumeration is not a `ByEnum` at all) is *target-specific*. An enumeration with no common locators needs no `ByEnum` boilerplate: `enum Using { ROWS, PAGER }` is enough.
+* `with(locator, selector)` returns a new set that also defines the specified locator, or replaces the selector of one that is already defined. Variants may define target-specific locators, but they don't have to. A model that has no variants defines everything in its base class.
+* A locator is *defined* if it has a selector in the set; otherwise it's *undefined*. Building a set never complains about undefined locators, because a variant has no reason to define locators for features its target lacks. The error comes when code references one: `get(locator)` throws `IllegalStateException`, naming the locator and the defined ones.
+* `LocatorSet` is an immutable `Set` backed by an `EnumSet`, so `contains` and iteration (in enumeration order) work as usual.
+
+Passing a locator constant that has no selector directly to a `ByEnum` search method (for example `findElement(Using.ROWS)`) also fails with an `IllegalStateException` that names the constant, so a missing definition is easy to find.
+
 > Written with [StackEdit](https://stackedit.io/).
