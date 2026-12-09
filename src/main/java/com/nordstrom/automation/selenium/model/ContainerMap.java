@@ -381,8 +381,10 @@ abstract class ContainerMap<V extends ComponentContainer> extends AbstractMap<Ob
                 throw new NoSuchElementException();
             }
             
+            // each table slot is the head of a chain of all of the entries that follow it, so the table walk in
+            // 'findNextEntry' visits every entry exactly once only if the chain is not also followed from here
             ContainerEntry<V> current = next;
-            next = next.next;
+            next = null;
             findNextEntry();
             
             return current;
