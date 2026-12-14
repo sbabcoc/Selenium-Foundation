@@ -265,8 +265,8 @@ public final class GridUtility {
             }
         }
 
-        // get constructor for RemoteWebDriver class corresponding to desired capabilities
-        Constructor<RemoteWebDriver> ctor = getRemoteWebDriverCtor(config, desiredCapabilities);
+        // get constructor for driver class corresponding to desired capabilities
+        Constructor<? extends WebDriver> ctor = getRemoteWebDriverCtor(config, desiredCapabilities);
 
         Map<String, Object> capsMap = new HashMap<>(desiredCapabilities.asMap());
 
@@ -438,14 +438,16 @@ public final class GridUtility {
     }
 
     /**
-     * Get constructor for the desired driver's {@link RemoteWebDriver} implementation.
+     * Get constructor for the desired driver's {@link WebDriver} implementation.
+     * <p>
+     * <b>NOTE</b>: If no plug-in provides a driver-specific constructor, {@link RemoteWebDriver} is used.
      * 
      * @param <T> constructor type parameter
      * @param desiredCapabilities desired capabilities for the driver
-     * @return constructor for desired {@link RemoteWebDriver} implementation
+     * @return constructor for desired {@link WebDriver} implementation
      */
     @SuppressWarnings("unchecked")
-    private static <T extends RemoteWebDriver> Constructor<T> getRemoteWebDriverCtor(
+    private static <T extends WebDriver> Constructor<T> getRemoteWebDriverCtor(
             SeleniumConfig config, Capabilities desiredCapabilities) {
         
         for (DriverPlugin driverPlugin : getDriverPlugins(config)) {

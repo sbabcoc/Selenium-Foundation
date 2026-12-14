@@ -6,7 +6,6 @@ import java.util.Map;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.RemoteWebDriver;
 
 import net.bytebuddy.implementation.Implementation;
 
@@ -30,15 +29,18 @@ public interface DriverPlugin {
     Map<String, String> getPersonalities();
     
     /**
-     * Get constructor for this driver's {@link RemoteWebDriver} implementation.
+     * Get constructor for this driver's {@link WebDriver} implementation.
      * <p>
      * <b>NOTE</b>: This is only needed for implementations that require driver-specific implementation.
+     * <p>
+     * <b>NOTE</b>: The returned constructor must accept {@code (URL, Capabilities)}. As of Appium Java client
+     * 11, Appium drivers no longer extend {@code RemoteWebDriver}, so the bound here is {@link WebDriver}.
      * 
      * @param <T> constructor type parameter
      * @param desiredCapabilities desired capabilities for the driver
-     * @return constructor for driver-specific {@link RemoteWebDriver} implementation
+     * @return constructor for driver-specific {@link WebDriver} implementation
      */
-    <T extends RemoteWebDriver> Constructor<T> getRemoteWebDriverCtor(Capabilities desiredCapabilities);
+    <T extends WebDriver> Constructor<T> getRemoteWebDriverCtor(Capabilities desiredCapabilities);
     
     /**
      * Get default constructor for this driver's {@link WebElement} implementation.
