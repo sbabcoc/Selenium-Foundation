@@ -228,7 +228,9 @@ public final class DriverManager {
     /**
      * Get the remote session ID of the specified driver.<br>
      * <b>NOTE</b>: The session ID will be 'null' if no remote session is associated with the specified driver.<br>
-     * <b>NOTE</b>: If the specified driver isn't a {@link RemoteWebDriver}, an empty {@link Optional} is returned.
+     * <b>NOTE</b>: Drivers that aren't a {@link RemoteWebDriver} but expose a public {@code getSessionId()}
+     * method (e.g. Appium drivers as of Java client 11) are also supported. If the specified driver provides
+     * neither, an empty {@link Optional} is returned.
      * 
      * @param driver driver object
      * @return optional session ID (see NOTES) 
@@ -238,6 +240,16 @@ public final class DriverManager {
         if (realDriver instanceof RemoteWebDriver) {
             SessionId sessionId = ((RemoteWebDriver) realDriver).getSessionId();
             return Optional.of(sessionId);
+        }
+        // Appium Java client 11+: AppiumDriver isn't a RemoteWebDriver, and its 'getSessionId()' returns
+        // 'io.appium.java_client.remote.SessionId'; reached reflectively to avoid a core dependency on it
+        try {
+            Object sessionId = realDriver.getClass().getMethod("getSessionId").invoke(realDriver);
+            if (sessionId != null) {
+                return Optional.of(new SessionId(sessionId.toString()));
+            }
+        } catch (ReflectiveOperationException | SecurityException eaten) {
+            // nothing to do here
         }
         return Optional.empty();
     }

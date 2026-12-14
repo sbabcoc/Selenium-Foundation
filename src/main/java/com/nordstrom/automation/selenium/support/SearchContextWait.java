@@ -3,17 +3,18 @@ package com.nordstrom.automation.selenium.support;
 import java.time.Duration;
 import java.util.Optional;
 
+import org.openqa.selenium.HasCapabilities;
 import org.openqa.selenium.NotFoundException;
 import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.google.common.base.Function;
+import com.nordstrom.automation.selenium.core.DriverManager;
 import com.nordstrom.automation.selenium.core.RobustDriverFactory;
 import com.nordstrom.automation.selenium.core.TestBase;
 import com.nordstrom.automation.selenium.core.WebDriverUtils;
@@ -93,16 +94,17 @@ public class SearchContextWait extends FluentWait<SearchContext> {
         ex.addInfo(WebDriverException.DRIVER_INFO, context.getClass().getName());
         Optional.ofNullable(WebDriverUtils.getDriver(context))
             .map(RobustDriverFactory::unwrap)
-            .filter(RemoteWebDriver.class::isInstance)
-            .map(RemoteWebDriver.class::cast)
-            .ifPresent(remote -> {
-                Optional.ofNullable(remote.getSessionId())
+            .ifPresent(driver -> {
+                TestBase.invokeSafely(() -> DriverManager.getSessionId(driver))
+                    .flatMap(sessionId -> sessionId)
                     .map(Object::toString)
                     .ifPresent(sid -> ex.addInfo(WebDriverException.SESSION_ID, sid));
 
-                TestBase.invokeSafely(remote::getCapabilities)
-                    .map(Object::toString)
-                    .ifPresent(caps -> ex.addInfo("Capabilities", caps));
+                if (driver instanceof HasCapabilities) {
+                    TestBase.invokeSafely(((HasCapabilities) driver)::getCapabilities)
+                        .map(Object::toString)
+                        .ifPresent(caps -> ex.addInfo("Capabilities", caps));
+                }
             });
         throw ex;
     }
