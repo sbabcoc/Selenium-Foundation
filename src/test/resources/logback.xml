@@ -22,4 +22,5 @@
     <logger name="httpclient" level="ERROR" />
     <logger name="org.eclipse.jetty" level="ERROR"/>
     <logger name="org.seleniumhq.jetty9" level="ERROR"/>
+    <logger name="io.appium.java_client" level="INFO"/>
 </configuration>
