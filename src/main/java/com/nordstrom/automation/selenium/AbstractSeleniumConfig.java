@@ -589,21 +589,22 @@ public abstract class AbstractSeleniumConfig extends
          * specify them, applied once when the server process is started (there is no per-session scope
          * for this option).
          * <p>
-         * <b>NOTE</b>: The default value enables {@code skipServerInstallation} and
-         * {@code skipDeviceInitialization}, which is safe once the target device has been provisioned
-         * (see the sidecar's provisioning endpoint) and eliminates the per-session install/init overhead
-         * those flags would otherwise incur on every test. Overriding this setting — for example, to
-         * supply BrowserStack or other third-party credentials as default capabilities — replaces the
-         * built-in default outright; a client that overrides it takes on responsibility for including
-         * the skip capabilities themselves if that overhead reduction is still wanted.
+         * <b>NOTE</b>: If this setting is undefined, each Appium plug-in supplies its own built-in default.
+         * The <b>UiAutomator2</b> plug-in enables {@code skipServerInstallation} and
+         * {@code skipDeviceInitialization}, which eliminates per-session install/init overhead; this is safe
+         * because local grids provision the device (installing server and settings apps that match the
+         * installed driver) before the first session. The other plug-ins supply no default capabilities.
+         * Defining this setting — for example, to supply BrowserStack or other third-party credentials as
+         * default capabilities — replaces the built-in defaults outright for every plug-in; a client that
+         * defines it takes on responsibility for including the skip capabilities themselves if that overhead
+         * reduction is still wanted.
          * <p>
          * name: <b>appium.default.caps</b><br>
-         * default: <b>{"appium:skipServerInstallation":true,"appium:skipDeviceInitialization":true}</b>
+         * default: {@code null} (per-plug-in built-in defaults)
          *
          * @since 36.2.0
          */
-        APPIUM_DEFAULT_CAPS("appium.default.caps",
-                "{\"appium:skipServerInstallation\":true,\"appium:skipDeviceInitialization\":true}"),
+        APPIUM_DEFAULT_CAPS("appium.default.caps", null),
         
         /**
          * This setting specifies the path to the {@code Appium} main script file.
