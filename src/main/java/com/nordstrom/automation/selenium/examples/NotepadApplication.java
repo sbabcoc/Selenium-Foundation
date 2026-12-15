@@ -63,11 +63,15 @@ public class NotepadApplication extends Page {
     
     /**
      * Get document content.
+     * <p>
+     * <b>NOTE</b>: This reads the UI Automation {@code Value.Value} property. The Appium <b>Wincore</b> driver's
+     * {@code getText} uses the text pattern if available, otherwise the element's {@code Name}, which for the
+     * Notepad edit field is "Text Editor" rather than the document content.
      * 
      * @return document content
      */
     public String getDocumentContent() {
-        return findElement(Using.EDIT_FIELD).getText();
+        return findElement(Using.EDIT_FIELD).getAttribute("Value.Value");
     }
     
 }
