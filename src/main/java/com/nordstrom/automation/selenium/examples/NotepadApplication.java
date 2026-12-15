@@ -55,7 +55,7 @@ public class NotepadApplication extends Page {
      * <b>Wincore</b> driver sends element text separately from modifier key events, so a modifier chord
      * sent via {@code sendKeys} isn't recognized as a hotkey.
      * 
-     * @since [next-major]
+     * @since 40.0.0
      */
     public void undoChanges() {
         new Actions(getWrappedDriver()).keyDown(Keys.CONTROL).sendKeys("z").keyUp(Keys.CONTROL).perform();
