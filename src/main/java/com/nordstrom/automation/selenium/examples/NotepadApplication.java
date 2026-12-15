@@ -1,7 +1,9 @@
 package com.nordstrom.automation.selenium.examples;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.interactions.Actions;
 import com.nordstrom.automation.selenium.model.Page;
 
 /**
@@ -47,12 +49,29 @@ public class NotepadApplication extends Page {
     }
     
     /**
+     * Undo the last edit (Ctrl+Z).
+     * <p>
+     * <b>NOTE</b>: This uses W3C actions rather than {@code sendKeys(Keys.CONTROL + "z")}. The Appium
+     * <b>Wincore</b> driver sends element text separately from modifier key events, so a modifier chord
+     * sent via {@code sendKeys} isn't recognized as a hotkey.
+     * 
+     * @since [next-major]
+     */
+    public void undoChanges() {
+        new Actions(getWrappedDriver()).keyDown(Keys.CONTROL).sendKeys("z").keyUp(Keys.CONTROL).perform();
+    }
+    
+    /**
      * Get document content.
+     * <p>
+     * <b>NOTE</b>: This reads the UI Automation {@code Value.Value} property. The Appium <b>Wincore</b> driver's
+     * {@code getText} uses the text pattern if available, otherwise the element's {@code Name}, which for the
+     * Notepad edit field is "Text Editor" rather than the document content.
      * 
      * @return document content
      */
     public String getDocumentContent() {
-        return findElement(Using.EDIT_FIELD).getText();
+        return findElement(Using.EDIT_FIELD).getAttribute("Value.Value");
     }
     
 }
