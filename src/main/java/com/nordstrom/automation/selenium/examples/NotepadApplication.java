@@ -1,7 +1,9 @@
 package com.nordstrom.automation.selenium.examples;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.interactions.Actions;
 import com.nordstrom.automation.selenium.model.Page;
 
 /**
@@ -44,6 +46,19 @@ public class NotepadApplication extends Page {
      */
     public void modifyDocument(String keys) {
         findElement(Using.EDIT_FIELD).sendKeys(keys);
+    }
+    
+    /**
+     * Undo the last edit (Ctrl+Z).
+     * <p>
+     * <b>NOTE</b>: This uses W3C actions rather than {@code sendKeys(Keys.CONTROL + "z")}. The Appium
+     * <b>Wincore</b> driver sends element text separately from modifier key events, so a modifier chord
+     * sent via {@code sendKeys} isn't recognized as a hotkey.
+     * 
+     * @since [next-major]
+     */
+    public void undoChanges() {
+        new Actions(getWrappedDriver()).keyDown(Keys.CONTROL).sendKeys("z").keyUp(Keys.CONTROL).perform();
     }
     
     /**

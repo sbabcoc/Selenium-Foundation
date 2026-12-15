@@ -7,7 +7,6 @@ import static org.testng.Assert.assertTrue;
 import java.nio.file.Path;
 import java.util.Optional;
 
-import org.openqa.selenium.Keys;
 import org.testng.Reporter;
 import org.testng.annotations.Test;
 
@@ -27,7 +26,8 @@ public class WindowsTest extends TestNgTargetBase {
         NotepadApplication page = getInitialPage();
         page.modifyDocument("Hello world!");
         assertEquals(page.getDocumentContent(), "Hello world!");
-        page.modifyDocument(Keys.CONTROL + "z");
+        page.undoChanges();
+        assertEquals(page.getDocumentContent(), "");
     }
     
     @Test
