@@ -14,7 +14,7 @@ import com.nordstrom.automation.junit.ArtifactType;
  * This class implements the artifact type for browser log capture.
  * 
  * @see BrowserLogUtils
- * @since [next-major]
+ * @since 40.2.0
  */
 public class BrowserLogArtifact extends ArtifactType {
     

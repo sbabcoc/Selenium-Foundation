@@ -122,7 +122,7 @@ public final class WebDriverUtils {
      *
      * @param context search context
      * @return 'true' if {@link ShadowDomBridge} is required; otherwise 'false'
-     * @since [next-major]
+     * @since 40.2.0
      */
     public static boolean requiresShadowDomBridge(final SearchContext context) {
         // if running Safari on iOS
