@@ -15,7 +15,7 @@ import com.nordstrom.automation.selenium.utility.BrowserLogUtils;
  * This class implements the artifact type for browser log capture.
  * 
  * @see BrowserLogUtils
- * @since 40.1.0
+ * @since [next-major]
  */
 public class BrowserLogArtifact extends ArtifactType {
 

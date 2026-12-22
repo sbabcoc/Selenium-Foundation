@@ -26,7 +26,7 @@ import com.nordstrom.automation.selenium.core.TestBase;
  * <b>NOTE</b>: Retrieving the browser log <b>drains</b> it. Each capture contains only the entries that were
  * recorded since the preceding retrieval.
  * 
- * @since 40.1.0
+ * @since [next-major]
  */
 public final class BrowserLogUtils {
     

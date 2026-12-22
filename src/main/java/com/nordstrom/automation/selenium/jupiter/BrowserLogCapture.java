@@ -5,7 +5,7 @@ import com.nordstrom.automation.jupiter.ArtifactCollector;
 /**
  * This class uses the {@link ArtifactCollector} to implement a browser log capturing test watcher.
  * 
- * @since 40.1.0
+ * @since [next-major]
  */
 public class BrowserLogCapture extends ArtifactCollector<BrowserLogArtifact> {
 
