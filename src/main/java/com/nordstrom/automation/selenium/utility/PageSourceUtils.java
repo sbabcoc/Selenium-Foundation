@@ -1,5 +1,6 @@
 package com.nordstrom.automation.selenium.utility;
 
+import static java.nio.charset.StandardCharsets.ISO_8859_1;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import java.net.URI;
@@ -268,7 +269,8 @@ public final class PageSourceUtils {
      * Detects if the provided byte array represents an XML document or a Mobile 
      * Native Hierarchy.
      * <p>
-     * This method performs "content sniffing" on the first 128 bytes of the artifact 
+     * This method performs "content sniffing" on the first 128 bytes of the artifact, disregarding 
+     * leading comments (e.g. the breakpoint information that's added to page source on failure), 
      * to distinguish between standard HTML and various XML formats returned by 
      * Appium (Android/iOS) and Selenium. This allows for dynamic file extension 
      * assignment without requiring an active {@code WebDriver} session or 
@@ -281,10 +283,11 @@ public final class PageSourceUtils {
      * short to identify.
      */
     public static boolean isXml(byte[] data) {
-        if (data.length < 5) return false;
+        int offset = skipComments(data);
+        if (data.length - offset < 5) return false;
     
-        int peekLength = Math.min(data.length, 128);
-        String lead = new String(data, 0, peekLength).trim();
+        int peekLength = Math.min(data.length - offset, 128);
+        String lead = new String(data, offset, peekLength, UTF_8).trim();
         String leadLower = lead.toLowerCase();
     
         boolean isKnownXml = leadLower.startsWith("<?xml") || 
@@ -297,6 +300,25 @@ public final class PageSourceUtils {
                            !leadLower.startsWith("<!doctype");
     
         return isKnownXml || isNotHtml;
+    }
+    
+    /**
+     * Get the offset of the first content that follows leading whitespace and comments.
+     * 
+     * @param data the artifact byte array to inspect
+     * @return offset of first non-comment content; if a comment is unterminated, the offset of that comment
+     */
+    private static int skipComments(final byte[] data) {
+        // NOTE: ISO-8859-1 maps each byte to one character, so string offsets are also byte offsets
+        String content = new String(data, ISO_8859_1);
+        int offset = 0;
+        while (true) {
+            while (offset < content.length() && Character.isWhitespace(content.charAt(offset))) offset++;
+            if (!content.startsWith("<!--", offset)) return offset;
+            int end = content.indexOf("-->", offset + 4);
+            if (end == -1) return offset;
+            offset = end + 3;
+        }
     }
     
     /**

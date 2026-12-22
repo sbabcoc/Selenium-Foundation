@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Capabilities;
@@ -74,6 +75,34 @@ class PageSourceArtifactTest {
         // invokes PageSourceUtils.getArtifact at all when the Optional is empty, short-circuiting
         // straight to an empty byte array rather than ever calling Optional.get() on nothing
         assertArrayEquals(new byte[0], artifact.getArtifact(fixture, null));
+    }
+
+    @Test
+    void failureInfoDoesNotAffectHtmlExtension() {
+        // no DOCTYPE, so the failure details are inserted ahead of the <html> element
+        assertEquals("html", extensionFor("<html><head></head><body>hi</body></html>"));
+    }
+
+    @Test
+    void failureInfoDoesNotAffectXmlExtension() {
+        assertEquals("xml", extensionFor("<hierarchy rotation=\"0\"><node/></hierarchy>"));
+        assertEquals("xml", extensionFor("<?xml version=\"1.0\"?><AppiumAUT/>"));
+    }
+
+    private String extensionFor(final String pageSource) {
+        MockableDriver driver = mock(MockableDriver.class);
+        when(driver.getCapabilities()).thenReturn(mock(Capabilities.class));
+        when(driver.getPageSource()).thenReturn(pageSource);
+        when(driver.getCurrentUrl()).thenReturn("about:blank");
+
+        ArtifactTestFixture fixture = new ArtifactTestFixture();
+        fixture.setDriver(driver);
+
+        // the message is longer than the span inspected by the content check
+        String message = String.join(" ", Collections.nCopies(20, "failure details"));
+        byte[] result = artifact.getArtifact(fixture, new AssertionError(message));
+        assertTrue(new String(result, StandardCharsets.UTF_8).contains("failure details"));
+        return artifact.getArtifactExtension();
     }
 
     @Test
