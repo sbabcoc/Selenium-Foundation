@@ -3,9 +3,11 @@ package com.nordstrom.automation.selenium.core;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -29,6 +31,7 @@ import org.openqa.selenium.WebDriver.Timeouts;
 import org.openqa.selenium.remote.CapabilityType;
 
 import com.nordstrom.automation.selenium.model.RobustJavascriptExecutor;
+import com.nordstrom.automation.selenium.model.ShadowDomBridge;
 
 /**
  * This static utility class contains a collection of methods primarily focused on extracting useful interfaces from
@@ -39,6 +42,10 @@ public final class WebDriverUtils {
     private static final List<Class<? extends WebDriverException>> REPORTABLE_EXCEPTION = Collections
             .unmodifiableList(Arrays.asList(NotFoundException.class, ElementNotVisibleException.class,
                     UnhandledAlertException.class, StaleElementReferenceException.class, TimeoutException.class));
+    
+    /** browsers that require {@link ShadowDomBridge} (lower case) */
+    private static final Set<String> SHADOW_DOM_BRIDGE_BROWSERS = new HashSet<>(Arrays.asList(
+            "firefox", "chrome", "microsoftedge", "msedge"));
     
     private static final Pattern FRAMEWORK_PACKAGE = Pattern.compile(
             "^(?:sun\\.reflect|java\\.lang"
@@ -111,6 +118,25 @@ public final class WebDriverUtils {
     public static Platform getPlatform(final SearchContext context) {
         Capabilities caps = getCapabilities(context);
         return (caps != null) ? caps.getPlatform() : null;
+    }
+    
+    /**
+     * Determine if shadow DOM searches in the specified context must use {@link ShadowDomBridge}.
+     * <p>
+     * <b>NOTE</b>: Selenium 3 can't use the W3C shadow root search end points, and ChromeDriver rejects shadow root
+     * references in element search requests ("no such element").
+     * 
+     * @param context search context
+     * @return 'true' if {@link ShadowDomBridge} is required; otherwise 'false'
+     * @since [next-major]
+     */
+    public static boolean requiresShadowDomBridge(final SearchContext context) {
+        // if running Firefox, Chrome, or Edge
+        if (SHADOW_DOM_BRIDGE_BROWSERS.contains(String.valueOf(getBrowserName(context)).toLowerCase())) {
+            return true;
+        }
+        // if running Safari on iOS
+        return Platform.IOS.equals(getPlatform(context)) && "Safari".equals(getBrowserName(context));
     }
     
     /**
