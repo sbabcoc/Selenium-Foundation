@@ -1,6 +1,9 @@
 package com.nordstrom.automation.selenium.model;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Platform;
@@ -19,6 +22,10 @@ import com.nordstrom.automation.selenium.utility.SearchContextUtils.ContextType;
  * This class implements a search context for pre-W3C shadow DOM element search.
  */
 public final class ShadowDomBridge extends PageComponent {
+    
+    /** browsers that require ShadowDomBridge on Selenium 3 (lower case) */
+    private static final Set<String> SELENIUM_3_BROWSERS = new HashSet<>(Arrays.asList(
+            "firefox", "chrome", "microsoftedge", "msedge"));
     
     private ShadowDomBridge(final RobustWebElement element, final ComponentContainer parent) {
         super(element, parent);
@@ -116,9 +123,11 @@ public final class ShadowDomBridge extends PageComponent {
     }
     
     private static boolean useShadowDomBridge(final SearchContext context) {
-        // if running Firefox on Selenium 3
+        // if running Firefox, Chrome, or Edge on Selenium 3
+        // NOTE: Selenium 3 can't use the W3C shadow root search end points, and ChromeDriver rejects
+        //       shadow root references in element search requests ("no such element")
         if (!SeleniumConfig.getConfig().isW3C()
-                && "firefox".equals(WebDriverUtils.getBrowserName(context))) {
+                && SELENIUM_3_BROWSERS.contains(String.valueOf(WebDriverUtils.getBrowserName(context)).toLowerCase())) {
             return true;
         }
         // if running Safari on iOS
