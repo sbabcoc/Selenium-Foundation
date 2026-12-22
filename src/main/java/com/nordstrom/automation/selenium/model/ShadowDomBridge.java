@@ -3,12 +3,10 @@ package com.nordstrom.automation.selenium.model;
 import java.util.List;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.Platform;
 import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.nordstrom.automation.selenium.SeleniumConfig;
 import com.nordstrom.automation.selenium.core.JsUtility;
 import com.nordstrom.automation.selenium.core.WebDriverUtils;
 import com.nordstrom.automation.selenium.exceptions.ShadowRootContextException;
@@ -63,7 +61,7 @@ public final class ShadowDomBridge extends PageComponent {
      */
     public static String injectShadowArgs(final WebDriver driver, final String js, final Object... args) {
         // if not using ShadowDomBridge
-        if ( ! useShadowDomBridge(driver)) {
+        if ( ! WebDriverUtils.requiresShadowDomBridge(driver)) {
             return js; // return without altering anything
         }
         
@@ -96,7 +94,7 @@ public final class ShadowDomBridge extends PageComponent {
      */
     static ShadowDomBridge getShadowRoot(final SearchContext context) {
         // if using ShadowDomBridge
-        if (useShadowDomBridge(context)) {
+        if (WebDriverUtils.requiresShadowDomBridge(context)) {
             ShadowRoot shadowRoot;
             RobustWebElement element;
             if (context instanceof ShadowRoot) {
@@ -113,20 +111,6 @@ public final class ShadowDomBridge extends PageComponent {
             return new ShadowDomBridge(element, shadowRoot);
         }
         return null;
-    }
-    
-    private static boolean useShadowDomBridge(final SearchContext context) {
-        // if running Firefox on Selenium 3
-        if (!SeleniumConfig.getConfig().isW3C()
-                && "firefox".equals(WebDriverUtils.getBrowserName(context))) {
-            return true;
-        }
-        // if running Safari on iOS
-        if (Platform.IOS.equals(WebDriverUtils.getPlatform(context))
-                && "Safari".equals(WebDriverUtils.getBrowserName(context))) {
-            return true;
-        }
-        return false;
     }
 
 }

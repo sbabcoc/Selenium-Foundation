@@ -26,6 +26,7 @@ import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WrapsDriver;
 import com.nordstrom.automation.selenium.model.RobustJavascriptExecutor;
+import com.nordstrom.automation.selenium.model.ShadowDomBridge;
 
 /**
  * This static utility class contains a collection of methods primarily focused on extracting useful interfaces from
@@ -114,6 +115,20 @@ public final class WebDriverUtils {
         return (caps != null) ? caps.getPlatformName() : null;
     }
 
+    /**
+     * Determine if shadow DOM searches in the specified context must use {@link ShadowDomBridge}.
+     * <p>
+     * <b>NOTE</b>: Selenium 4 supports W3C shadow root searches natively, so this is only needed for Safari on iOS.
+     *
+     * @param context search context
+     * @return 'true' if {@link ShadowDomBridge} is required; otherwise 'false'
+     * @since [next-major]
+     */
+    public static boolean requiresShadowDomBridge(final SearchContext context) {
+        // if running Safari on iOS
+        return Platform.IOS.equals(getPlatform(context)) && "Safari".equals(getBrowserName(context));
+    }
+    
     /**
      * Get the automation engine associated with the specified driver.
      * 
