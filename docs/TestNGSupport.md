@@ -13,7 +13,7 @@ com.nordstrom.automation.testng.ListenerChain
 
 ## TestNG Required Elements
 
-There are several required elements that must be included in every TestNG test class to activate the features of **Selenium Foundation**. To assist you in this process, we've included the [TestNgBase](../src/main/java/com/nordstrom/automation/selenium/support/TestNgBase.java) class as a starter. This class includes all of the required elements outlined below, and adds the [ScreenshotCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/ScreenshotCapture.java) and [PageSourceCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/PageSourceCapture.java) listeners.
+There are several required elements that must be included in every TestNG test class to activate the features of **Selenium Foundation**. To assist you in this process, we've included the [TestNgBase](../src/main/java/com/nordstrom/automation/selenium/support/TestNgBase.java) class as a starter. This class includes all of the required elements outlined below, and adds the [ScreenshotCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/ScreenshotCapture.java), [PageSourceCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/PageSourceCapture.java), and [BrowserLogCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/BrowserLogCapture.java) listeners.
 
 **TestNgBase** is an abstract class that implements the [TestBase](../src/main/java/com/nordstrom/automation/selenium/core/TestBase.java) interface, which provides a common abstraction for both TestNG and JUnit 4 tests.
 
@@ -34,6 +34,8 @@ The following is an outline of the elements that must be included in every TestN
   **ScreenshotCapture** is a TestNG listener that automatically captures screenshots in the event of test failures. Tests are also able to request on-demand screenshot capture through the `captureArtifact(ITestResult)` method.
   * [PageSourceCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/PageSourceCapture.java):  
   **PageSourceCapture** is a TestNG listener that automatically captures page source in the event of test failures. Tests are also able to request on-demand page source capture through the `captureArtifact(ITestResult)` method.
+  * [BrowserLogCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/BrowserLogCapture.java):  
+  **BrowserLogCapture** is a TestNG listener that automatically captures the browser log in the event of test failures. Tests are also able to request on-demand browser log capture through the `captureArtifact(ITestResult)` method. See [Capturing Browser Logs](CustomizingCapabilities.md#capturing-browser-logs) for browser support and log levels.
 
 ## Automatic Retry of Failed Tests
 

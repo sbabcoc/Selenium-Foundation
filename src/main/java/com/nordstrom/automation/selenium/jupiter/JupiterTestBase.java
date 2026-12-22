@@ -89,6 +89,12 @@ public abstract class JupiterTestBase extends TestBase {
     public final ScreenshotCapture screenshotCapture = new ScreenshotCapture();
 
     /**
+     * Captures the browser log on test failure. See {@link #pageSourceCapture}.
+     */
+    @RegisterExtension
+    public final BrowserLogCapture browserLogCapture = new BrowserLogCapture();
+
+    /**
      * Provides automatic retry of failed tests via Jupiter Foundation's {@link com.nordstrom.automation.jupiter.RetryExtension},
      * with driver-lifecycle handling re-applied on every retry attempt beyond the first (see
      * {@link SeleniumRetryExtension}'s own javadoc for why that's necessary). Built and demonstrated
@@ -149,6 +155,28 @@ public abstract class JupiterTestBase extends TestBase {
      */
     protected java.util.Optional<java.nio.file.Path> captureScreenshot() {
         return captureScreenshot(com.nordstrom.common.base.StackTrace.here());
+    }
+
+    /**
+     * Capture the browser log on demand, independent of test failure. See {@link #capturePageSource(Throwable)}.
+     * <p>
+     * <b>NOTE</b>: Capturing the browser log drains it; subsequent captures only include newer entries.
+     *
+     * @param reason impetus for capture request; may be {@code null}
+     * @return (optional) path at which the captured artifact was stored
+     */
+    protected java.util.Optional<java.nio.file.Path> captureBrowserLog(final Throwable reason) {
+        return browserLogCapture.captureArtifact(getExtensionContext(), reason);
+    }
+
+    /**
+     * Capture the browser log on demand, using a captured stack trace of the calling thread as the reason.
+     * See {@link #captureBrowserLog(Throwable)}.
+     *
+     * @return (optional) path at which the captured artifact was stored
+     */
+    protected java.util.Optional<java.nio.file.Path> captureBrowserLog() {
+        return captureBrowserLog(com.nordstrom.common.base.StackTrace.here());
     }
 
     /**
