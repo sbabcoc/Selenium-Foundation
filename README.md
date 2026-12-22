@@ -259,7 +259,7 @@ Drivers allocated for per-test configuration setup methods (i.e. - **`@BeforeMet
 
 ### Automatic Capture of Screenshots and Page Source
 
-To assist in root-cause analysis, **Selenium Foundation** automatically captures a screenshot and page source for each failed test. By using the **ReporterAppender**, the log output of each **TestNG** test is captured as part of the test result object. This information is automatically shown on test result pages in **Jenkins**. No more digging through intermingled output in console logs!
+To assist in root-cause analysis, **Selenium Foundation** automatically captures a screenshot and page source for each failed test. For Chrome and Edge, the [browser log](docs/CustomizingCapabilities.md#capturing-browser-logs) is captured as well. By using the **ReporterAppender**, the log output of each **TestNG** test is captured as part of the test result object. This information is automatically shown on test result pages in **Jenkins**. No more digging through intermingled output in console logs!
 
 ### Support for TestNG, JUnit 4, and JUnit Jupiter
 

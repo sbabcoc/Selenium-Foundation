@@ -15,6 +15,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.nordstrom.automation.selenium.core.TestBase;
+import com.nordstrom.automation.selenium.listeners.BrowserLogCapture;
 import com.nordstrom.automation.selenium.listeners.DriverListener;
 import com.nordstrom.automation.selenium.listeners.PageSourceCapture;
 import com.nordstrom.automation.selenium.listeners.ScreenshotCapture;
@@ -31,7 +32,8 @@ import com.nordstrom.common.file.PathUtils;
  * This abstract class implements the contract for Selenium Foundation test classes for TestNG.
  */
 @LinkedListeners(
-        {ScreenshotCapture.class, PageSourceCapture.class, DriverListener.class, ExecutionFlowController.class})
+        {ScreenshotCapture.class, PageSourceCapture.class, BrowserLogCapture.class, DriverListener.class,
+                ExecutionFlowController.class})
 public abstract class TestNgBase extends TestBase {
     
     static {

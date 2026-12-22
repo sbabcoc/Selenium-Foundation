@@ -37,6 +37,10 @@ public abstract class JUnitBase extends TestBase implements ArtifactParams {
     @Rule(order = 2)
     public final ScreenshotCapture screenshotCapture = new ScreenshotCapture(this);
     
+    /** This method rule captures browser logs on test failures. */
+    @Rule(order = 3)
+    public final BrowserLogCapture browserLogCapture = new BrowserLogCapture(this);
+    
     private WebDriver driver = null;
     private Page initialPage = null;
     

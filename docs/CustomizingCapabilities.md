@@ -62,4 +62,20 @@ The first defined value is selected as the "personality" of each capabilities sp
 * For node configuration capabilities: `<personality>.node.mods`
 * For "desired capabilities" requests: `<personality>.caps.mods`
 
+## Capturing Browser Logs
+
+When a test fails, **Selenium Foundation** saves the browser log (console output, uncaught JavaScript errors, and failed resource loads) in the `browser-logs` artifact folder. If the log is empty, no file is created.
+
+Logs are retrieved via `driver.manage().logs()`, which is available in both Selenium 3 and Selenium 4. However, the browser driver must implement the corresponding end point, which isn't part of the W3C WebDriver specification. Chrome and Edge are supported. For drivers that don't implement it, capture is skipped.
+
+By default, Chrome records only warnings and errors. To record everything, including `console.log` output, specify logging preferences with a [modifier](#specifying-modifiers-for-browser-capabilities-and-node-configurations) for the "personality" you're using:
+
+| Browser | Property | Value |
+|:---|:---|:---|
+| Chrome | `chrome.caps.mods` | `{"goog:loggingPrefs": {"browser": "ALL"}}` |
+| Chrome (headless) | `chrome.headless.caps.mods` | `{"goog:loggingPrefs": {"browser": "ALL"}}` |
+| Edge | `MicrosoftEdge.caps.mods` | `{"ms:loggingPrefs": {"browser": "ALL"}}` |
+
+> **NOTE**: Retrieving the browser log **drains** it. If your test reads the log or captures it on demand, a subsequent capture contains only the entries recorded after that.
+
 > Written with [StackEdit](https://stackedit.io/).
