@@ -191,6 +191,11 @@ if (project.hasProperty('personality')) {
     System.setProperty('injected.selenium.context.platform', 'web-app')
     System.setProperty('injected.selenium.grid.examples', 'true')
   }
+
+  // enable retrieval of the Safari console log
+  if (personality == 'XCUITest.safari') {
+    System.setProperty('injected.XCUITest.safari.caps.mods', '{"appium:options":{"showSafariConsoleLog":false}}')
+  }
 }
 
 java {

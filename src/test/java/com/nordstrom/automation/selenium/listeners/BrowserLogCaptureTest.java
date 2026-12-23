@@ -1,7 +1,7 @@
 package com.nordstrom.automation.selenium.listeners;
 
+import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.canCaptureLog;
 import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.containsMarker;
-import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.isDesktopChromium;
 import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.writeMarker;
 import static org.testng.Assert.assertTrue;
 import java.io.IOException;
@@ -22,7 +22,7 @@ public class BrowserLogCaptureTest extends TestNgTargetRoot {
     @Test
     public void testBrowserLogCapture() throws IOException {
         BrowserLogCapture collector = getLinkedListener(BrowserLogCapture.class);
-        if (isDesktopChromium(getDriver())) {
+        if (canCaptureLog(getDriver())) {
             writeMarker(getDriver());
             Optional<Path> optArtifactPath = collector.captureArtifact(Reporter.getCurrentTestResult());
             assertTrue(optArtifactPath.isPresent());

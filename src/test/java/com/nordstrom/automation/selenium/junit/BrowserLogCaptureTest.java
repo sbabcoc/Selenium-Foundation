@@ -1,7 +1,7 @@
 package com.nordstrom.automation.selenium.junit;
 
+import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.canCaptureLog;
 import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.containsMarker;
-import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.isDesktopChromium;
 import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.writeMarker;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
@@ -22,7 +22,7 @@ public class BrowserLogCaptureTest extends JUnitTargetRoot {
     @Test
     public void testBrowserLogCapture() throws IOException {
         BrowserLogCapture collector = browserLogCapture;
-        assumeTrue(isDesktopChromium(getDriver()));
+        assumeTrue(canCaptureLog(getDriver()));
         writeMarker(getDriver());
         Optional<Path> optArtifactPath = collector.captureArtifact(null);
         assertTrue(optArtifactPath.isPresent());

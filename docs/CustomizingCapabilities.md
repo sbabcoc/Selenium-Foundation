@@ -66,7 +66,7 @@ The first defined value is selected as the "personality" of each capabilities sp
 
 When a test fails, **Selenium Foundation** saves the browser log (console output, uncaught JavaScript errors, and failed resource loads) in the `browser-logs` artifact folder. If the log is empty, no file is created.
 
-Logs are retrieved via `driver.manage().logs()`, which is available in both Selenium 3 and Selenium 4. However, the browser driver must implement the corresponding end point, which isn't part of the W3C WebDriver specification. Chrome and Edge are supported. For drivers that don't implement it, capture is skipped.
+Logs are retrieved via `driver.manage().logs()`, which is available in both Selenium 3 and Selenium 4. However, the browser driver must implement the corresponding end point, which isn't part of the W3C WebDriver specification. Chrome, Edge, and Safari on iOS (via **Appium**) are supported. For drivers that don't implement it, capture is skipped.
 
 By default, Chrome records only warnings and errors. To record everything, including `console.log` output, specify logging preferences with a [modifier](#specifying-modifiers-for-browser-capabilities-and-node-configurations) for the "personality" you're using:
 
@@ -75,6 +75,14 @@ By default, Chrome records only warnings and errors. To record everything, inclu
 | Chrome | `chrome.caps.mods` | `{"goog:loggingPrefs": {"browser": "ALL"}}` |
 | Chrome (headless) | `chrome.headless.caps.mods` | `{"goog:loggingPrefs": {"browser": "ALL"}}` |
 | Edge | `MicrosoftEdge.caps.mods` | `{"ms:loggingPrefs": {"browser": "ALL"}}` |
+
+**Appium** only records the Safari console on iOS if you ask it to, so no log is captured until you specify the `showSafariConsoleLog` option:
+
+| Browser | Property | Value |
+|:---|:---|:---|
+| Safari (iOS) | `XCUITest.safari.caps.mods` | `{"appium:options": {"showSafariConsoleLog": false}}` |
+
+Either value enables log capture; `true` also adds the console output to the **Appium** server log. Specify this within `appium:options`, as shown. In Selenium 4, **Selenium Foundation** compares individual `appium:` capabilities to those declared by the Grid node, and rejects the request if they don't match.
 
 > **NOTE**: Retrieving the browser log **drains** it. If your test reads the log or captures it on demand, a subsequent capture contains only the entries recorded after that.
 
