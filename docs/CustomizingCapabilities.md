@@ -86,4 +86,21 @@ Either value enables log capture; `true` also adds the console output to the **A
 
 > **NOTE**: Retrieving the browser log **drains** it. If your test reads the log or captures it on demand, a subsequent capture contains only the entries recorded after that.
 
+## Capturing Device Logs
+
+When a test that's driven by **Appium** fails, **Selenium Foundation** can save the device log in the `device-logs` artifact folder. This is disabled by default. To enable it, set `appium.device.logs` to `true`.
+
+| Automation engine | Log |
+|:---|:---|
+| UiAutomator2, Espresso | `logcat` |
+| XCUITest | `syslog` |
+
+This includes sessions that drive Chrome on Android and Safari on iOS. Other **Appium** engines don't provide a device log, so capture is skipped. With Selenium 3, device logs aren't available from Espresso.
+
+> **WARNING**: Device logs include output from the entire device, not just the application under test, and may contain sensitive information such as tokens or account details. Consider this before enabling capture in environments that publish test artifacts.
+
+Device logs can be large. You can limit what **Appium** records with capabilities such as `logcatFilterSpecs` (Android) or `iosSimulatorLogsPredicate` (iOS simulators). If you specify `skipLogcatCapture` or `skipLogCapture`, no device log is available.
+
+> **NOTE**: Like browser logs, retrieving the device log **drains** it.
+
 > Written with [StackEdit](https://stackedit.io/).

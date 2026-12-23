@@ -607,6 +607,21 @@ public abstract class AbstractSeleniumConfig extends
         APPIUM_DEFAULT_CAPS("appium.default.caps", null),
         
         /**
+         * This setting specifies whether to capture the device log ({@code logcat} on Android, {@code syslog}
+         * on iOS) when a test that's driven by {@code Appium} fails.
+         * <p>
+         * <b>NOTE</b>: Device logs include output from the entire device, not just the application under test,
+         * and may contain sensitive information. Consider this before enabling capture in environments that
+         * publish test artifacts.
+         * <p>
+         * name: <b>appium.device.logs</b><br>
+         * default: <b>false</b>
+         *
+         * @since [next-major]
+         */
+        APPIUM_DEVICE_LOGS("appium.device.logs", "false"),
+        
+        /**
          * This setting specifies the path to the {@code Appium} main script file.
          * <p>
          * <b>NOTE</b>: If this setting is undefined, <b>Selenium Foundation</b> will check for the main script file in
