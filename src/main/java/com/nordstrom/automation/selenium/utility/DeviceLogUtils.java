@@ -30,7 +30,7 @@ import com.nordstrom.automation.selenium.core.WebDriverUtils;
  * <b>NOTE</b>: Retrieving the device log <b>drains</b> it. Each capture contains only the entries that were
  * recorded since the preceding retrieval, up to the maximum retained by Appium.
  * 
- * @since [next-major]
+ * @since 40.3.0
  */
 public final class DeviceLogUtils {
     

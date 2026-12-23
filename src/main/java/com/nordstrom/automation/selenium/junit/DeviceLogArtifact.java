@@ -14,7 +14,7 @@ import com.nordstrom.automation.junit.ArtifactType;
  * This class implements the artifact type for device log capture.
  * 
  * @see DeviceLogUtils
- * @since [next-major]
+ * @since 40.3.0
  */
 public class DeviceLogArtifact extends ArtifactType {
     

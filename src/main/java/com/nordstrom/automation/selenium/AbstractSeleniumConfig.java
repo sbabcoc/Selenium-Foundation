@@ -617,7 +617,7 @@ public abstract class AbstractSeleniumConfig extends
          * name: <b>appium.device.logs</b><br>
          * default: <b>false</b>
          *
-         * @since [next-major]
+         * @since 40.3.0
          */
         APPIUM_DEVICE_LOGS("appium.device.logs", "false"),
         

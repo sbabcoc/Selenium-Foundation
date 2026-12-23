@@ -5,7 +5,7 @@ import com.nordstrom.automation.junit.ArtifactCollector;
 /**
  * This class uses the {@link ArtifactCollector} to implement a device log capturing test watcher.
  * 
- * @since [next-major]
+ * @since 40.3.0
  */
 public class DeviceLogCapture extends ArtifactCollector<DeviceLogArtifact> {
     

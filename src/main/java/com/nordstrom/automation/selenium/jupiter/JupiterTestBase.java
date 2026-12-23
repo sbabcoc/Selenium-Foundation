@@ -193,7 +193,7 @@ public abstract class JupiterTestBase extends TestBase {
      *
      * @param reason impetus for capture request; may be {@code null}
      * @return (optional) path at which the captured artifact was stored
-     * @since [next-major]
+     * @since 40.3.0
      */
     protected java.util.Optional<java.nio.file.Path> captureDeviceLog(final Throwable reason) {
         return deviceLogCapture.captureArtifact(getExtensionContext(), reason);
@@ -204,7 +204,7 @@ public abstract class JupiterTestBase extends TestBase {
      * See {@link #captureDeviceLog(Throwable)}.
      *
      * @return (optional) path at which the captured artifact was stored
-     * @since [next-major]
+     * @since 40.3.0
      */
     protected java.util.Optional<java.nio.file.Path> captureDeviceLog() {
         return captureDeviceLog(com.nordstrom.common.base.StackTrace.here());

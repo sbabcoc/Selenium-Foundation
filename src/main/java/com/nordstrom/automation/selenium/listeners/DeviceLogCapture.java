@@ -5,7 +5,7 @@ import com.nordstrom.automation.testng.ArtifactCollector;
 /**
  * This class uses the {@link ArtifactCollector} to implement a device log capturing listener.
  * 
- * @since [next-major]
+ * @since 40.3.0
  */
 public class DeviceLogCapture extends ArtifactCollector<DeviceLogArtifact> {
     
