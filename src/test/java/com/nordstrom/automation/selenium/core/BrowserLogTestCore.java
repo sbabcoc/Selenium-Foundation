@@ -38,6 +38,24 @@ public class BrowserLogTestCore {
     }
 
     /**
+     * Determine if the specified driver is an iOS Safari session.
+     * <p>
+     * <b>NOTE</b>: Log retrieval requires the {@code showSafariConsoleLog} option, which the project build file adds
+     * when the {@code XCUITest.safari} personality is specified.
+     */
+    public static boolean isSafariOnIOS(final WebDriver driver) {
+        return "XCUITest".equals(WebDriverUtils.getAutomationEngine(driver))
+                && "Safari".equals(WebDriverUtils.getBrowserName(driver));
+    }
+
+    /**
+     * Determine if the specified driver is expected to support browser log retrieval.
+     */
+    public static boolean canCaptureLog(final WebDriver driver) {
+        return isDesktopChromium(driver) || isSafariOnIOS(driver);
+    }
+
+    /**
      * Write the marker to the browser console at a level that's recorded without explicit logging preferences.
      */
     public static void writeMarker(final WebDriver driver) {

@@ -1,7 +1,7 @@
 package com.nordstrom.automation.selenium.jupiter;
 
+import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.canCaptureLog;
 import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.containsMarker;
-import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.isDesktopChromium;
 import static com.nordstrom.automation.selenium.core.BrowserLogTestCore.writeMarker;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -27,7 +27,7 @@ public class JupiterBrowserLogCaptureTest extends JupiterTargetRoot {
 
     @Test
     public void testBrowserLogCapture() throws IOException {
-        assumeTrue(isDesktopChromium(getDriver()));
+        assumeTrue(canCaptureLog(getDriver()));
         writeMarker(getDriver());
         Optional<Path> optArtifactPath = captureBrowserLog(null);
         assertTrue(optArtifactPath.isPresent());
