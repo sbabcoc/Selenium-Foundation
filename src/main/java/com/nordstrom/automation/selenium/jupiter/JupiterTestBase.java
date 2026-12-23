@@ -95,6 +95,12 @@ public abstract class JupiterTestBase extends TestBase {
     public final BrowserLogCapture browserLogCapture = new BrowserLogCapture();
 
     /**
+     * Captures the device log on test failure, if enabled. See {@link #pageSourceCapture}.
+     */
+    @RegisterExtension
+    public final DeviceLogCapture deviceLogCapture = new DeviceLogCapture();
+
+    /**
      * Provides automatic retry of failed tests via Jupiter Foundation's {@link com.nordstrom.automation.jupiter.RetryExtension},
      * with driver-lifecycle handling re-applied on every retry attempt beyond the first (see
      * {@link SeleniumRetryExtension}'s own javadoc for why that's necessary). Built and demonstrated
@@ -177,6 +183,31 @@ public abstract class JupiterTestBase extends TestBase {
      */
     protected java.util.Optional<java.nio.file.Path> captureBrowserLog() {
         return captureBrowserLog(com.nordstrom.common.base.StackTrace.here());
+    }
+
+    /**
+     * Capture the device log on demand, independent of test failure. See {@link #capturePageSource(Throwable)}.
+     * <p>
+     * <b>NOTE</b>: No artifact is produced unless device log capture is enabled. Capturing the device log drains
+     * it; subsequent captures only include newer entries.
+     *
+     * @param reason impetus for capture request; may be {@code null}
+     * @return (optional) path at which the captured artifact was stored
+     * @since [next-major]
+     */
+    protected java.util.Optional<java.nio.file.Path> captureDeviceLog(final Throwable reason) {
+        return deviceLogCapture.captureArtifact(getExtensionContext(), reason);
+    }
+
+    /**
+     * Capture the device log on demand, using a captured stack trace of the calling thread as the reason.
+     * See {@link #captureDeviceLog(Throwable)}.
+     *
+     * @return (optional) path at which the captured artifact was stored
+     * @since [next-major]
+     */
+    protected java.util.Optional<java.nio.file.Path> captureDeviceLog() {
+        return captureDeviceLog(com.nordstrom.common.base.StackTrace.here());
     }
 
     /**

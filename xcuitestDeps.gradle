@@ -4,6 +4,7 @@ System.setProperty('injected.selenium.browser.caps', '{"platformName":"iOS","app
 System.setProperty('injected.selenium.context.platform', 'ios-app')
 System.setProperty('injected.selenium.grid.examples', 'false')
 System.setProperty('injected.selenium.timeout.host', '60')
+System.setProperty('injected.appium.device.logs', 'true')
 dependencies {
   api('io.appium:java-client') {
     exclude group: 'org.seleniumhq.selenium', module: 'selenium-java'

@@ -36,6 +36,8 @@ The following is an outline of the elements that must be included in every TestN
   **PageSourceCapture** is a TestNG listener that automatically captures page source in the event of test failures. Tests are also able to request on-demand page source capture through the `captureArtifact(ITestResult)` method.
   * [BrowserLogCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/BrowserLogCapture.java):  
   **BrowserLogCapture** is a TestNG listener that automatically captures the browser log in the event of test failures. Tests are also able to request on-demand browser log capture through the `captureArtifact(ITestResult)` method. See [Capturing Browser Logs](CustomizingCapabilities.md#capturing-browser-logs) for browser support and log levels.
+  * [DeviceLogCapture](../src/main/java/com/nordstrom/automation/selenium/listeners/DeviceLogCapture.java):  
+  **DeviceLogCapture** is a TestNG listener that automatically captures the device log in the event of test failures driven by **Appium**. Tests are also able to request on-demand device log capture through the `captureArtifact(ITestResult)` method. This is disabled by default. See [Capturing Device Logs](CustomizingCapabilities.md#capturing-device-logs).
 
 ## Automatic Retry of Failed Tests
 
