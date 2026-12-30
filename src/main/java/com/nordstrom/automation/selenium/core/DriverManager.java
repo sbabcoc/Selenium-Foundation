@@ -55,11 +55,10 @@ public final class DriverManager {
     /**
      * Perform pre-suite processing, launching the local Selenium Grid.
      * <p>
-     * <b>NOTE</b>: If the Grid is disabled ({@link SeleniumSettings#GRID_ENABLED}), this method does nothing.
-     * <p>
-     * <b>NOTE</b>: If no hub host or port is configured, no Grid is used: this method logs a warning
-     * and does nothing. Test classes that implement {@link DriverProvider} can run in this configuration;
-     * requests to acquire a Grid-managed driver will fail with a descriptive {@link IllegalStateException}.
+     * <b>NOTE</b>: If the Grid is disabled ({@link SeleniumSettings#GRID_ENABLED}) or no hub host or port is
+     * configured, no Grid is used: this method logs a warning and does nothing. Test classes that implement
+     * {@link DriverProvider} can run in this configuration; requests to acquire a Grid-managed driver will fail
+     * with a descriptive {@link IllegalStateException}.
      * <p>
      * <b>NOTE</b>: If the configured hub URL specifies a local host, this method triggers lazy Grid
      * creation via the registered factory (supplied by {@code selenium-grid-manager}, if present).
