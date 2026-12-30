@@ -55,6 +55,8 @@ public final class DriverManager {
     /**
      * Perform pre-suite processing, launching the local Selenium Grid.
      * <p>
+     * <b>NOTE</b>: If the Grid is disabled ({@link SeleniumSettings#GRID_ENABLED}), this method does nothing.
+     * <p>
      * <b>NOTE</b>: If no hub host or port is configured, no Grid is used: this method logs a warning
      * and does nothing. Test classes that implement {@link DriverProvider} can run in this configuration;
      * requests to acquire a Grid-managed driver will fail with a descriptive {@link IllegalStateException}.
@@ -75,6 +77,11 @@ public final class DriverManager {
      * @see #onStart()
      */
     static void onStart(final SeleniumConfig config) {
+        if (!config.isGridEnabled()) {
+            LOGGER.warn("Selenium Grid is disabled ({}=false); no Grid will be launched or contacted",
+                    SeleniumSettings.GRID_ENABLED.key());
+            return;
+        }
         URL hubUrl = config.getHubUrl();
         if (hubUrl == null) {
             LOGGER.warn("No Selenium Grid hub is configured (specify {} or {}); drivers cannot be acquired from a Grid",

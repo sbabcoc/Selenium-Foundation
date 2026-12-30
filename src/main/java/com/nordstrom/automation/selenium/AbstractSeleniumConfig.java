@@ -183,6 +183,19 @@ public abstract class AbstractSeleniumConfig extends
         HUB_CONFIG("selenium.hub.config", null),
         
         /**
+         * This setting specifies whether drivers are created through a <b>Selenium Grid</b>. When {@code false},
+         * the framework neither launches nor connects to a Grid, and requests for Grid-managed drivers fail
+         * with a descriptive {@link IllegalStateException}. Set this to {@code false} when test classes supply
+         * their own drivers (see {@code DriverProvider}).
+         * <p>
+         * name: <b>selenium.grid.enabled</b><br>
+         * default: <b>true</b>
+         *
+         * @since [next-major]
+         */
+        GRID_ENABLED("selenium.grid.enabled", "true"),
+        
+        /**
          * This is the URL for the <b>Selenium Grid</b> endpoint: [scheme:][//authority]/wd/hub
          * <p>
          * name: <b>selenium.hub.host</b><br>
@@ -938,6 +951,15 @@ public abstract class AbstractSeleniumConfig extends
     }
     
     /**
+     * Determine if driver creation through a Selenium Grid is enabled.
+     * 
+     * @return {@code false} if {@link SeleniumSettings#GRID_ENABLED} is {@code false}; otherwise {@code true}
+     */
+    public boolean isGridEnabled() {
+        return getBoolean(SeleniumSettings.GRID_ENABLED.key());
+    }
+    
+    /**
      * Get object that represents the active Selenium Grid.
      * <p>
      * <b>NOTE</b>: The hub URL must be configured before calling this method, either via
@@ -950,12 +972,16 @@ public abstract class AbstractSeleniumConfig extends
      * the Grid must already be active at the configured hub URL.
      *
      * @return {@link SeleniumGrid} object representing the active Grid instance
-     * @throws IllegalStateException if no hub URL is configured, if the specified remote
+     * @throws IllegalStateException if the Grid is disabled, if no hub URL is configured, if the specified remote
      *     hub is inactive, or if a local hub is requested but no Grid manager is registered
      */
     public SeleniumGrid getSeleniumGrid() {
         synchronized(SeleniumGrid.class) {
             if (seleniumGrid == null) {
+                if (!isGridEnabled()) {
+                    throw new IllegalStateException("Selenium Grid is disabled (" +
+                        SeleniumSettings.GRID_ENABLED.key() + " = false)");
+                }
                 URL hubUrl = getHubUrl();
                 if (hubUrl == null) {
                     throw new IllegalStateException(

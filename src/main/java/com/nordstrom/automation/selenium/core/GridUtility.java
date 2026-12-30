@@ -229,25 +229,10 @@ public final class GridUtility {
      * <b>NOTE</b>: This method acquires Grid URL and desired driver capabilities from the active configuration.
      * 
      * @return driver object
-     * @throws IllegalStateException if no Selenium Grid hub is configured, or the Grid is unavailable
+     * @throws IllegalStateException if the Grid is disabled, no hub is configured, or the Grid is unavailable
      */
     public static WebDriver getDriver() {
-        return getDriver(SeleniumConfig.getConfig());
-    }
-    
-    /**
-     * Get a driver with "current" capabilities from the Selenium Grid specified by the supplied configuration.
-     * 
-     * @param config {@link SeleniumConfig} object
-     * @return driver object
-     * @throws IllegalStateException if no Selenium Grid hub is configured
-     */
-    static WebDriver getDriver(final SeleniumConfig config) {
-        if (config.getHubUrl() == null) {
-            throw new IllegalStateException("Unable to acquire a driver from a Selenium Grid: no hub is configured ("
-                    + SeleniumSettings.HUB_HOST.key() + " or " + SeleniumSettings.HUB_PORT.key()
-                    + "). Test classes that supply their own drivers should implement DriverProvider.");
-        }
+        SeleniumConfig config = SeleniumConfig.getConfig();
         URL remoteAddress = config.getSeleniumGrid().getHubServer().getUrl();
         Capabilities capabilities = config.getCurrentCapabilities();
         return getDriver(remoteAddress, capabilities);
