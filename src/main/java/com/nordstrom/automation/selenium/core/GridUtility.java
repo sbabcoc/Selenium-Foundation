@@ -228,10 +228,26 @@ public final class GridUtility {
      * <p>
      * <b>NOTE</b>: This method acquires Grid URL and desired driver capabilities from the active configuration.
      * 
-     * @return driver object (may be 'null')
+     * @return driver object
+     * @throws IllegalStateException if no Selenium Grid hub is configured, or the Grid is unavailable
      */
     public static WebDriver getDriver() {
-        SeleniumConfig config = SeleniumConfig.getConfig();
+        return getDriver(SeleniumConfig.getConfig());
+    }
+    
+    /**
+     * Get a driver with "current" capabilities from the Selenium Grid specified by the supplied configuration.
+     * 
+     * @param config {@link SeleniumConfig} object
+     * @return driver object
+     * @throws IllegalStateException if no Selenium Grid hub is configured
+     */
+    static WebDriver getDriver(final SeleniumConfig config) {
+        if (config.getHubUrl() == null) {
+            throw new IllegalStateException("Unable to acquire a driver from a Selenium Grid: no hub is configured ("
+                    + SeleniumSettings.HUB_HOST.key() + " or " + SeleniumSettings.HUB_PORT.key()
+                    + "). Test classes that supply their own drivers should implement DriverProvider.");
+        }
         URL remoteAddress = config.getSeleniumGrid().getHubServer().getUrl();
         Capabilities capabilities = config.getCurrentCapabilities();
         return getDriver(remoteAddress, capabilities);
@@ -242,7 +258,8 @@ public final class GridUtility {
      *
      * @param remoteAddress Grid hub from which to obtain the driver
      * @param desiredCapabilities desired capabilities for the driver
-     * @return driver object (may be 'null')
+     * @return driver object
+     * @throws IllegalStateException if no Grid is active at the specified hub, or a local Grid fails to activate
      */
     public static WebDriver getDriver(URL remoteAddress, Capabilities desiredCapabilities) {
         Objects.requireNonNull(remoteAddress, "[remoteAddress] must be non-null");

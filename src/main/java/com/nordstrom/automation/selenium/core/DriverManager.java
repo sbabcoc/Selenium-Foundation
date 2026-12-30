@@ -13,6 +13,8 @@ import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.remote.SessionId;
 import org.openqa.selenium.support.ui.FluentWait;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.nordstrom.automation.selenium.AbstractSeleniumConfig.SeleniumSettings;
 import com.nordstrom.automation.selenium.AbstractSeleniumConfig.WaitType;
 import com.nordstrom.automation.selenium.SeleniumConfig;
@@ -41,6 +43,8 @@ import com.nordstrom.automation.selenium.model.Page;
  */
 public final class DriverManager {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(DriverManager.class);
+
     /**
      * Private constructor to prevent instantiation.
      */
@@ -51,15 +55,31 @@ public final class DriverManager {
     /**
      * Perform pre-suite processing, launching the local Selenium Grid.
      * <p>
-     * <b>NOTE</b>: If the configured hub URL is null or specifies a local host,
-     * this method triggers lazy Grid creation via the registered factory.
-     * If a remote hub URL is configured, this method does nothing — the
-     * remote Grid is assumed to already be active.
+     * <b>NOTE</b>: If no hub host or port is configured, no Grid is used: this method logs a warning
+     * and does nothing. Test classes that implement {@link DriverProvider} can run in this configuration;
+     * requests to acquire a Grid-managed driver will fail with a descriptive {@link IllegalStateException}.
+     * <p>
+     * <b>NOTE</b>: If the configured hub URL specifies a local host, this method triggers lazy Grid
+     * creation via the registered factory (supplied by {@code selenium-grid-manager}, if present).
+     * If a remote hub URL is configured, this method does nothing - the remote Grid is assumed to
+     * already be active.
      */
     public static void onStart() {
-        SeleniumConfig config = SeleniumConfig.getConfig();
+        onStart(SeleniumConfig.getConfig());
+    }
+    
+    /**
+     * Perform pre-suite processing with the specified configuration.
+     * 
+     * @param config {@link SeleniumConfig} object
+     * @see #onStart()
+     */
+    static void onStart(final SeleniumConfig config) {
         URL hubUrl = config.getHubUrl();
-        if (hubUrl == null || GridUtility.isLocalHost(hubUrl)) {
+        if (hubUrl == null) {
+            LOGGER.warn("No Selenium Grid hub is configured (specify {} or {}); drivers cannot be acquired from a Grid",
+                    SeleniumSettings.HUB_HOST.key(), SeleniumSettings.HUB_PORT.key());
+        } else if (GridUtility.isLocalHost(hubUrl)) {
             config.getSeleniumGrid();
         }
     }
