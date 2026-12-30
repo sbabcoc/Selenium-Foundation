@@ -228,7 +228,8 @@ public final class GridUtility {
      * <p>
      * <b>NOTE</b>: This method acquires Grid URL and desired driver capabilities from the active configuration.
      * 
-     * @return driver object (may be 'null')
+     * @return driver object
+     * @throws IllegalStateException if the Grid is disabled, no hub is configured, or the Grid is unavailable
      */
     public static WebDriver getDriver() {
         SeleniumConfig config = SeleniumConfig.getConfig();
@@ -242,7 +243,8 @@ public final class GridUtility {
      *
      * @param remoteAddress Grid hub from which to obtain the driver
      * @param desiredCapabilities desired capabilities for the driver
-     * @return driver object (may be 'null')
+     * @return driver object
+     * @throws IllegalStateException if no Grid is active at the specified hub, or a local Grid fails to activate
      */
     public static WebDriver getDriver(URL remoteAddress, Capabilities desiredCapabilities) {
         Objects.requireNonNull(remoteAddress, "[remoteAddress] must be non-null");
