@@ -489,11 +489,11 @@ public abstract class AbstractSeleniumConfig extends
          * Grid instances. Set to {@code 0} to disable background scanning.
          * <p>
          * name: <b>selenium.grid.sidecar.scan.interval</b><br>
-         * default: <b>10</b>
+         * default: <b>0</b>
          *
          * @since 36.0.0
          */
-        SIDECAR_SCAN_INTERVAL("selenium.grid.sidecar.scan.interval", "10"),
+        SIDECAR_SCAN_INTERVAL("selenium.grid.sidecar.scan.interval", "0"),
 
         /**
          * This setting specifies the first port in the range scanned for unmanaged Grid instances.
