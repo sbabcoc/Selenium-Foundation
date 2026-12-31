@@ -191,7 +191,7 @@ public abstract class AbstractSeleniumConfig extends
          * name: <b>selenium.grid.enabled</b><br>
          * default: <b>true</b>
          *
-         * @since [next-major]
+         * @since 40.4.0
          */
         GRID_ENABLED("selenium.grid.enabled", "true"),
         
